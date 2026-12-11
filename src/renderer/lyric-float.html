@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>MeloWave 桌面歌词</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background:transparent;overflow:hidden;font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;user-select:none}
+  .wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:14px 22px;text-align:center}
+  .meta{font-size:11px;color:rgba(255,255,255,.7);text-shadow:0 1px 4px #000;margin-bottom:8px;letter-spacing:.5px}
+  .line{font-size:25px;font-weight:700;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.95),0 0 24px rgba(109,93,246,.7);line-height:1.35;transition:.2s}
+  .line.paused{color:rgba(255,255,255,.72)}
+  .empty{font-size:18px;color:rgba(255,255,255,.45);text-shadow:0 2px 8px #000}
+  .bar{position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#6d5df6,#38bdf8);opacity:0;transition:opacity .2s;cursor:move;-webkit-app-region:drag}
+  .wrap:hover .bar{opacity:.9}
+  .hint{position:absolute;bottom:2px;right:8px;font-size:9px;color:rgba(255,255,255,.3);-webkit-app-region:no-drag;cursor:pointer}
+  .hint:hover{color:#fff}
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<div class="wrap" id="wrap">
+  <div class="meta" id="meta"></div>
+  <div class="line" id="line">♪ MeloWave 桌面歌词</div>
+</div>
+<div class="hint" id="close">关闭 ×</div>
+<script>
+  const meta = document.getElementById('meta');
+  const line = document.getElementById('line');
+  if (window.melo) {
+    window.melo.onLyricData(d => {
+      if (d.title) meta.textContent = d.title + (d.artist ? ' — ' + d.artist : '');
+      line.textContent = d.line || '♪';
+      line.classList.toggle('paused', !d.playing);
+    });
+    document.getElementById('close').addEventListener('click', () => window.melo.lyricCloseSelf());
+  }
+</script>
+</body>
+</html>

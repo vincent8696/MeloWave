@@ -1,0 +1,69 @@
+{
+  "name": "melowave",
+  "productName": "MeloWave",
+  "version": "0.1.0",
+  "description": "MeloWave — 现代化桌面音乐播放器：本地音乐、歌词同步、10段均衡器、歌单管理。原创项目，不内置任何受版权保护的音乐。",
+  "main": "src/main/main.js",
+  "author": "Vincent",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging",
+    "pack": "electron-builder --dir",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:portable": "electron-builder --win portable",
+    "release": "electron-builder --win --publish always"
+  },
+  "dependencies": {
+    "music-metadata": "10.5.1"
+  },
+  "devDependencies": {
+    "electron": "25.9.8",
+    "electron-builder": "24.13.3"
+  },
+  "build": {
+    "appId": "com.melowave.desktop",
+    "productName": "MeloWave",
+    "copyright": "Copyright © 2026 MeloWave",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": "src/main/main.js"
+    },
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "${productName}-${version}-setup-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MeloWave",
+      "installerLanguages": ["zh_CN", "en_US"],
+      "language": "2052"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-portable.${ext}"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "vincent8696",
+      "repo": "MeloWave",
+      "releaseType": "release"
+    }
+  }
+}

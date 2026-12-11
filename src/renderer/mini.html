@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>MeloWave 迷你播放器</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background:#161722;color:#f2f3fb;overflow:hidden;font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;user-select:none}
+  .mini{display:flex;align-items:center;height:100%;padding:0 12px;gap:12px;border:1px solid rgba(255,255,255,.1);border-radius:10px}
+  .logo{width:34px;height:34px;border-radius:8px;flex-shrink:0}
+  .meta{flex:1;min-width:0;-webkit-app-region:drag;height:100%;display:flex;flex-direction:column;justify-content:center}
+  .t{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .a{font-size:10px;color:#8f93ad;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ctrl{display:flex;gap:2px}
+  button{width:30px;height:30px;border-radius:7px;color:#c8cbdd;font-size:14px;cursor:pointer}
+  button:hover{background:rgba(255,255,255,.09);color:#fff}
+  .play{background:linear-gradient(135deg,#6d5df6,#38bdf8);color:#fff}
+  .close{position:absolute;top:2px;right:4px;font-size:11px;color:#666}
+</style>
+</head>
+<body>
+<div class="mini">
+  <img class="logo" src="../../assets/logo-32.png" alt="">
+  <div class="meta"><div class="t" id="t">MeloWave</div><div class="a" id="a">准备就绪</div></div>
+  <div class="ctrl">
+    <button id="prev" title="上一首">⏮</button>
+    <button id="play" class="play" title="播放/暂停">▶</button>
+    <button id="next" title="下一首">⏭</button>
+  </div>
+</div>
+<button class="close" id="close">×</button>
+<script>
+  if (window.melo) {
+    window.melo.onMiniData(d => {
+      document.getElementById('t').textContent = d.title || 'MeloWave';
+      document.getElementById('a').textContent = d.artist || '';
+      document.getElementById('play').textContent = d.playing ? '❚❚' : '▶';
+    });
+    document.getElementById('prev').onclick = () => window.melo.miniCmd('prev');
+    document.getElementById('play').onclick = () => window.melo.miniCmd('toggle');
+    document.getElementById('next').onclick = () => window.melo.miniCmd('next');
+    document.getElementById('close').onclick = () => window.melo.miniCloseSelf();
+  }
+</script>
+</body>
+</html>

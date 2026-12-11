@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeloWave — 音乐播放器</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-dark">
+
+<!-- 自绘标题栏 -->
+<header class="titlebar" id="titlebar">
+  <div class="tb-brand">
+    <img src="../../assets/logo-32.png" alt="" class="tb-logo">
+    <span class="tb-name">MeloWave</span>
+  </div>
+  <div class="tb-history">
+    <button class="tb-nav" id="navBack" title="后退">‹</button>
+    <button class="tb-nav" id="navFwd" title="前进">›</button>
+  </div>
+  <div class="tb-search">
+    <span class="tb-search-ico">⌕</span>
+    <input type="text" id="searchInput" placeholder="搜索歌曲、歌手、专辑…" autocomplete="off">
+  </div>
+  <div class="tb-actions">
+    <button class="tb-btn" id="themeBtn" title="切换主题">◐</button>
+    <button class="tb-btn" id="miniBtn" title="迷你播放器">▣</button>
+    <span class="tb-sep"></span>
+    <button class="tb-win" id="winMin" title="最小化">─</button>
+    <button class="tb-win" id="winMax" title="最大化">□</button>
+    <button class="tb-win tb-close" id="winClose" title="关闭">×</button>
+  </div>
+</header>
+
+<div class="shell" id="shell">
+
+  <!-- 左侧导航 -->
+  <aside class="sidebar" id="sidebar">
+    <nav class="nav-main">
+      <div class="nav-label">浏览</div>
+      <button class="nav-item active" data-view="home"><span class="ni">⌂</span>音乐首页</button>
+      <button class="nav-item" data-view="library"><span class="ni">▤</span>我的音乐</button>
+      <button class="nav-item" data-view="rank"><span class="ni">▥</span>排行榜</button>
+      <button class="nav-item" data-view="online"><span class="ni">◈</span>在线曲库</button>
+
+      <div class="nav-label">我的收藏</div>
+      <button class="nav-item" data-view="favorites"><span class="ni">♥</span>我喜欢的</button>
+      <button class="nav-item" data-view="recent"><span class="ni">◷</span>最近播放</button>
+
+      <div class="nav-label">
+        我的歌单
+        <button class="nav-add" id="addPlaylist" title="新建歌单">＋</button>
+      </div>
+      <div id="playlistNav" class="playlist-nav"></div>
+    </nav>
+    <div class="sidebar-foot">
+      <button class="nav-item" data-view="settings"><span class="ni">⚙</span>设置</button>
+      <div class="sb-version" id="sbVersion">v0.1.0</div>
+    </div>
+  </aside>
+
+  <!-- 中央内容 -->
+  <main class="content" id="content">
+    <div class="content-inner" id="contentInner"><!-- 动态视图 --></div>
+  </main>
+
+  <!-- 右侧面板 -->
+  <aside class="rightpanel" id="rightpanel">
+    <div class="rp-tabs">
+      <button class="rp-tab active" data-panel="lyrics">歌词</button>
+      <button class="rp-tab" data-panel="info">歌曲信息</button>
+      <button class="rp-tab" data-panel="queue">播放队列</button>
+    </div>
+    <div class="rp-body" id="rpBody"></div>
+  </aside>
+</div>
+
+<!-- 底部播放器 -->
+<footer class="player" id="player">
+  <div class="p-left">
+    <div class="p-cover" id="pCover"><img src="../../assets/logo-256.png" alt=""></div>
+    <div class="p-meta">
+      <div class="p-title" id="pTitle">MeloWave</div>
+      <div class="p-artist" id="pArtist">准备就绪</div>
+    </div>
+    <button class="p-like" id="pLike" title="喜欢">♡</button>
+  </div>
+
+  <div class="p-center">
+    <div class="p-controls">
+      <button class="pc" id="btnMode" title="播放模式">⟳</button>
+      <button class="pc" id="btnPrev" title="上一首">⏮</button>
+      <button class="pc pc-play" id="btnPlay" title="播放/暂停">▶</button>
+      <button class="pc" id="btnNext" title="下一首">⏭</button>
+      <button class="pc" id="btnShuffle" title="随机">🔀</button>
+    </div>
+    <div class="p-progress">
+      <span class="p-time" id="curTime">0:00</span>
+      <input type="range" id="seek" min="0" max="1000" value="0">
+      <span class="p-time" id="durTime">0:00</span>
+    </div>
+  </div>
+
+  <div class="p-right">
+    <button class="pc" id="btnEq" title="音效均衡器">🎚</button>
+    <button class="pc" id="btnLyric" title="桌面歌词">词</button>
+    <button class="pc" id="btnQueue" title="播放队列">☰</button>
+    <button class="pc" id="btnMute" title="静音">🔊</button>
+    <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8" title="音量">
+    <button class="pc" id="btnSleep" title="定时关闭">◷</button>
+  </div>
+</footer>
+
+<!-- 均衡器弹窗 -->
+<div class="modal-mask" id="eqModal" hidden>
+  <div class="modal eq-modal">
+    <div class="modal-head"><h3>音效均衡器</h3><button class="modal-x" id="eqClose">×</button></div>
+    <div class="eq-body" id="eqBody"></div>
+  </div>
+</div>
+
+<!-- 关于弹窗 -->
+<div class="modal-mask" id="aboutModal" hidden>
+  <div class="modal about-modal">
+    <div class="modal-head"><h3>关于 MeloWave</h3><button class="modal-x" id="aboutClose">×</button></div>
+    <div class="modal-body" id="aboutBody"></div>
+  </div>
+</div>
+
+<!-- 定时关闭弹窗 -->
+<div class="modal-mask" id="sleepModal" hidden>
+  <div class="modal sleep-modal">
+    <div class="modal-head"><h3>定时关闭</h3><button class="modal-x" id="sleepClose">×</button></div>
+    <div class="modal-body" id="sleepBody"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+<!-- 拖拽导入遮罩 -->
+<div class="dropmask" id="dropmask"><div class="dropbox"><div class="drop-ico">♫</div><div>松开导入音乐</div><small>MP3 / FLAC / WAV / APE / M4A / OGG</small></div></div>
+
+<audio id="audio" preload="metadata"></audio>
+
+<script src="js/utils.js"></script>
+<script src="js/store.js"></script>
+<script src="js/audio-engine.js"></script>
+<script src="js/lyrics.js"></script>
+<script src="js/views.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
